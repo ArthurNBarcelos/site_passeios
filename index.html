@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
-    <!-- Menu Icon-->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu"/>
-    <!-- Favicon -->
+    <!-- ----- Icones ----- -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close,menu"/>
+    <!-- ----- Favicon ----- -->
     <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
@@ -16,40 +16,81 @@
 </head>
 <body>
     <header>
-
-        <span id="menu-icon" class="material-symbols-outlined" onclick="toggleMenu()">
+        <span id="menu-open" class="material-symbols-outlined" onclick="toggleMenu()">
             menu
         </span>
-
+        <!-- ----- LOGO E NOME DA EMPRESA ----- -->
         <a class="logo" href="index.html">
-            <img src="images/logos/logo.svg" alt="Experiência VH"> <!-- NOME DA EMPRESA-->
+            Logo da Empresa
         </a>
-
-        <nav>
-            <ul>
-                <li><a href="pages/calendario.html">Calendário</a></li>
-                <li><a href="pages/eventos-anteriores.html">Eventos anteriores</a></li>
-                <li><a href="pages/sobre.html">Sobre nós</a></li>
-            </ul>
-        </nav>
+        <!-- ----- MENU ----- -->
+        <div id="menu">
+            <span id="menu-close" class="material-symbols-outlined" onclick="toggleMenu()">close</span>
+            <!-- ----- LOGO E NOME DA EMPRESA ----- -->
+            <a class="menu-logo" href="index.html">
+                Logo da Empresa
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="pages/calendario.html">Calendário</a></li>
+                    <li><a href="pages/eventos-anteriores.html">Eventos anteriores</a></li>
+                    <li><a href="pages/sobre.html">Sobre nós</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-
     <main>
-        <section class="hero">
-            <video class="hero-video">
-                <source src="video/" type="">
-            </video>
-            <div class="hero-content">
-                <p class="hero-slogan">Slogan aqui mesmoooo!</p>
-                <h1 class="hero-title">Frase de EFEITO</h1>
-                <a href="pages/calendario.html" class="hero-button">Próximo Evento</a>
+        <section class="hero"> <!-- HERO -->
+            <h1>Descubra um mundo além das estradas</h1>
+            <p>Reúna a família, prepare o veículo e venha viver experiências únicas em meio à natureza.</p>
+            <a href="#">VER CALENDÁRIO</a>
+        </section>
+        <section class="proximos_eventos">
+            <h2>Próximas Expedições</h2>
+            <p>Venha se aventurar</p>
+            <div class="cartao"> <!-- CARTÃO 1 -->
+                <div>FOTO</div>
+                <div>
+                    <time datetime="2027-12-25">25/12/2027</time>
+                    <h3>Expedição</h3>
+                    <span class="local">Praia dos Campos</span>
+                    <span class="dificuldade">Extremo</span>
+                    <a href="#">Ver detalhes</a>
+                </div>
             </div>
+            <div class="cartao"> <!-- CARTÃO 2 -->
+                <div>FOTO</div>
+                <div>
+                    <time datetime="2027-12-25">25/12/2027</time>
+                    <h3>Expedição</h3>
+                    <span class="local">Praia dos Campos</span>
+                    <span class="dificuldade">Extremo</span>
+                    <a href="#">Ver detalhes</a>
+                </div>
+            </div>
+            <div class="cartao"> <!-- CARTÃO 3 -->
+                <div>FOTO</div>
+                <div>
+                    <time datetime="2027-12-25">25/12/2027</time>
+                    <h3>Expedição</h3>
+                    <span class="local">Praia dos Campos</span>
+                    <span class="dificuldade">Extremo</span>
+                    <a href="#">Ver detalhes</a>
+                </div>
+            </div>
+            <a href="#">Ver todas as expedições</a>
         </section>
     </main>
     <footer>
-        <div>
-            
-        </div>
+        <p>Nome da Empresa / logo</p>
+        <nav>
+            <a href="#">Whatsapp</a>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Email</a>
+        </nav>
+        <p>© 2027 Nome da Empresa dos Passeios</p>
+        <p>Site desenvolvido por</p>
     </footer>
 </body>
 </html>

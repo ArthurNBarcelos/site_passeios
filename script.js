@@ -1,10 +1,9 @@
-/*
+/* ----- BOTÃO MENU ----- */
 function toggleMenu() {
-    var hamburguer = document.getElementById('menu-icon');
-    if (hamburguer.style.display == 'block') {
-        hamburguer.style.display = 'none';
+    var menu = document.getElementById('menu');   
+    if (menu.style.display == 'flex') {
+        menu.style.display = 'none';
     } else {
-        hamburguer.style.display = 'block';
+        menu.style.display = 'flex';
     }
 }
-*/
