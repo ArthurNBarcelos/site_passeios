@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js"></script>
     <!-- ----- Icones ----- -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close,menu"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_right,close,menu"/>
     <!-- ----- Favicon ----- -->
     <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
@@ -25,11 +25,13 @@
         </a>
         <!-- ----- MENU ----- -->
         <div id="menu">
-            <span id="menu-close" class="material-symbols-outlined" onclick="toggleMenu()">close</span>
-            <!-- ----- LOGO E NOME DA EMPRESA ----- -->
-            <a class="menu-logo" href="index.html">
-                Logo da Empresa
-            </a>
+            <div class="header">
+                <span id="menu-close" class="material-symbols-outlined" onclick="toggleMenu()">close</span>
+                <!-- ----- LOGO E NOME DA EMPRESA ----- -->
+                <a class="menu-logo" href="index.html">
+                    Logo da Empresa
+                </a>
+            </div>
             <nav>
                 <ul>
                     <li><a href="pages/calendario.html">Calendário</a></li>
@@ -41,9 +43,12 @@
     </header>
     <main>
         <section class="hero"> <!-- HERO -->
-            <h1>Descubra um mundo além das estradas</h1>
-            <p>Reúna a família, prepare o veículo e venha viver experiências únicas em meio à natureza.</p>
-            <a href="#">VER CALENDÁRIO</a>
+            <div class="texto">
+                <h1>Descubra um mundo <u>além</u> das estradas</h1>
+                <p>Reúna a família, prepare o veículo e venha viver experiências únicas em meio à natureza.</p>
+                <a href="#">Ver calendário<span class="material-symbols-outlined">arrow_right</span></a>
+            </div>
+            <div class="gradiente"></div>
         </section>
         <section class="proximos_eventos">
             <h2>Próximas Expedições</h2>
@@ -80,6 +85,7 @@
             </div>
             <a href="#">Ver todas as expedições</a>
         </section>
+        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptate quidem fuga incidunt fugit velit libero saepe quod sunt nisi reprehenderit a odit porro sit voluptatem, recusandae aliquam tempora tenetur in. Lorem ipsum dolor sit amet consectetur adipisicing elit. Et ullam est quidem sequi nobis consequuntur doloremque mollitia quisquam accusantium adipisci cum, possimus necessitatibus ipsa molestiae laborum neque animi! Non, et. Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore necessitatibus aspernatur consequatur consectetur quo officiis, eos eaque voluptas incidunt officia corrupti totam nisi ea voluptatibus suscipit. Doloremque pariatur delectus necessitatibus.</p>
     </main>
     <footer>
         <p>Nome da Empresa / logo</p>
