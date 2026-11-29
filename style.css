@@ -1,18 +1,27 @@
 @charset "UTF-8";
 @import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Sriracha&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sriracha&display=swap');
-
+@keyframes zoom {
+    0% {transform: scale(0.8); filter: blur(1.5px)}
+    50% {transform: scale(1); filter: blur(0px)}
+    100% {transform: scale(0.8); filter: blur(1.5px);}
+}
+@keyframes subir {
+    from {opacity: 0%; transform: translateY(30px); filter: blur(1px);}
+    to {opacity: 100%; transform: translateY(0px); filter: blur(0px);}
+}
 
 :root {
   /* Fundos */
   --cor-fundo-claro: #F6F5F0;
   --cor-fundo-secao: #EBE9DF;
+    --cor-sombra-secao: #a3a092a8;
   --cor-verde-oliva: #3B4B2E;
   --cor-verde-escuro: #2A3322;
   --cor-branco: #FFFFFF;
 
   /* Destaques */
-  --cor-destaque: #B9622B;
+  --cor-destaque: #D2641A;
   --cor-marca: #9A5A22;
   --cor-data: #8A4F1C;
   --cor-logo-rodape: #E8B47A;
@@ -21,9 +30,11 @@
   --cor-texto-escuro: #2A2A22;
   --cor-texto-suave: #4A4A40;
   --cor-texto-claro: #E3E5D8;
+  --cor-texto-data: #FF6B1A;
 
-  /* Bordas */
-  --cor-borda: #E4E2D8;
+  --cor-facil: #6FD98A;
+  --cor-moderado: #F5C518;
+  --cor-extremo: #F23A3A;
 }
 
 * {
@@ -35,7 +46,7 @@
 /* ----- BODY ----- */
 body {
     background-color: var(--cor-fundo-claro);
-    font-family: 'Roboto', sans-serif;
+    font-family: "Montserrat", sans-serif;
 }
 
 /* ----- HEADER ----- */
@@ -53,6 +64,7 @@ header {
     padding-inline: 20px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
+
 span#menu-open {
     grid-column: 1;
 
@@ -113,7 +125,7 @@ div#menu {
 
 /* ----- MAIN ----- */
 main {
-
+    
 }
 
 section.hero {
@@ -125,7 +137,13 @@ section.hero {
     justify-content: flex-end;
     div.texto {
         z-index: 1;
-        padding: 22px;
+        padding: 20px;
+        padding-bottom: 55px;
+
+        animation-name: subir;
+        animation-duration: 1s;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
         h1 {
             color: var(--cor-fundo-claro);
             font-family: "Bowlby One SC", sans-serif;
@@ -152,7 +170,7 @@ section.hero {
             background-color: var(--cor-destaque);
             
             font-family: "Montserrat", sans-serif;
-            font-weight: 600;
+            font-weight: 800;
 
             display: inline-flex;
             align-items: center;
@@ -166,30 +184,277 @@ section.hero {
             text-align: center;
             text-transform: uppercase;
             border: 2px solid transparent;
+            transition: transform 0.1s;
             &:active {
                 box-sizing: border-box;
                 border: 2px solid var(--cor-branco);
+                transform: scale(1.1);
             }
         }
     }
     div.gradiente {
-        min-height: 85vh;
+        min-height: 90vh;
         width: 100%;
         background-image:
             linear-gradient(
                 to top,
-                var(--cor-verde-oliva) 25vh,
-                transparent 50vh);
+                var(--cor-verde-oliva) 30vh,
+                transparent 45vh);
                 position: absolute;
         bottom: 0px;
         left: 0px;
         z-index: 0;
     }
 }
+
+section.proximos_eventos {
+    background-color: var(--cor-fundo-secao);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 55px 0 55px;
+    
+    h2 {
+        font: 1.8em/1.18em "Bowlby One SC", sans-serif;
+        color: var(--cor-texto-escuro);
+        text-transform: uppercase;
+        text-align: center;
+    }
+    > p {
+        font: 1em/1.18em "Montserrat", sans-serif;
+        color: var(--cor-texto-suave);
+        text-align: center;
+        padding: 10px;
+    }
+    a.botao {
+        color: var(--cor-verde-oliva);
+        background-color: transparent;
+        
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 10px 22px;
+        margin-top: 10px;
+        border-radius: 25px;
+        box-shadow: 0px 0px 10px 1px var(--cor-sombra-secao);
+
+        text-decoration: none;
+        text-align: center;
+        text-transform: uppercase;
+        border: 2px solid var(--cor-verde-oliva);
+        
+        transition: transform 0.1s;
+        &:active {
+            box-sizing: border-box;
+            border: 2px solid var(--cor-branco);
+            transform: scale(1.1);
+        }
+    }
+}
+
+div.carrosel {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    
+    padding-inline: 20px;
+    padding-block: 15px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none }
+}
+
+a.cartao {
+    scroll-snap-align: center;
+    text-decoration: none;
+    color: var(--cor-branco);
+    div.cartao {
+        background-color: var(--cor-fundo-claro);
+        
+        width: clamp(260px, 80vw, 350px);
+        aspect-ratio: 7 / 9;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        
+        position: relative;
+        
+        border-radius: 20px;
+        box-shadow: 0px 0px 8px 0px var(--cor-sombra-secao);
+
+        animation-name: zoom;
+        animation-timeline: view(inline);
+        animation-range: entry 0% exit 100%;
+        animation-fill-mode: both;
+        &::after {
+            content: "";
+            
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            
+            border-radius: 20px;
+            background: radial-gradient(ellipse 90% 70% at center, transparent 20%, rgba(0, 0, 0, 0.450) 70%);
+        }
+        span.dificuldade {
+            z-index: 1;
+            align-self: flex-end;
+            
+            font-weight: bold;
+            font-size: 0.85em;
+            
+            border-radius: 20px;
+            padding: 0.5px 8px;
+            margin: 15px;
+        }
+        span.facil {
+            color: var(--cor-branco);
+            background-color: var(--cor-facil);
+        }
+        span.moderado {
+            color: var(--cor-branco);
+            background-color: var(--cor-moderado);
+        }
+        span.extremo {
+            color: var(--cor-branco);
+            background-color: var(--cor-extremo);
+        }
+        div.info {
+            z-index: 1;
+            margin-top: auto;
+            padding: 15px;
+            time {
+                color: var(--cor-texto-data);
+                font-weight: 650;
+                font-size: 1em;
+                font-style: italic;
+            }
+            h3 {
+                font: 1.2em/1.18em "Bowlby One SC", sans-serif;
+                text-transform: uppercase;
+            }
+            p {
+                color: var(--cor-texto-claro);
+                font-style: italic;
+            }
+        }
+        img {
+            object-fit: cover;
+            object-position: center center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            z-index: 0;
+            border-radius: 20px;
+            }
+        }
+    }
+
+/*a.cartao {
+    text-decoration: none;
+    color: var(--cor-texto-escuro);
+    div.cartao {
+        box-shadow: 0px 0px 8px 0px var(--cor-sombra-secao);
+        width: 380px;
+        height: 550px;
+        border-radius: 20px;
+
+        animation-name: zoom;
+        animation-timeline: view();
+        animation-range: entry 20% exit 90%;
+        animation-fill-mode: both;
+        div.cartao_cima {
+            background-color: var(--cor-branco);
+            height: 55px;
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+            border-radius: 20px 20px 0 0;
+
+            font: 1em/1.18em "Montserrat", sans-serif;
+            time {
+                font-weight: bold;
+            }
+            span.dias_restantes {
+            
+            }
+            span.dificuldade {
+                font-size: 0.9em;
+                font-weight: bold;
+                &::before {
+                    font-weight: normal;
+                    color: var(--cor-texto-suave);
+                    content: "Dificuldade: ";
+                } 
+            }
+            span.facil {
+                color: green;
+            }
+            span.moderado {
+                color: orange;
+            }
+            span.extremo {
+                color: darkred;
+            }
+        }
+        div.cartao_img > img {
+            display: block;
+            height: 400px;
+            width: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+        div.cartao_baixo {
+            background-color: var(--cor-branco);
+            height: 95px;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border-radius: 0 0 20px 20px;
+
+            font: 1em/1.18em "Montserrat", sans-serif;
+            h3 {
+                color: var(--cor-texto-escuro);
+                font: 1.3em/1.18em "Bowlby One SC", sans-serif;
+                
+            }
+            p {
+                color: var(--cor-texto-suave);
+                font: 0.9em/1.1em "Montserrat", sans-serif;
+                text-align: left;
+                padding: 0px 10px;
+            }
+        }
+    }
+}*/
+
+
 /* ----- FOOTER ----- */
 footer {
 
 }
+
+/* ----- BOTÃO WHATSAPP ----- */
+a.whatsapp {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        transition: transform 0.1s;
+        &:active {
+            transform: scale(1.2);
+        }
+        img {
+            width: 48px;
+            height: 48px;
+        }
+    }
 
 /* ----- MEDIA QUERIES ----- */
 /* ----- Tablets ----- */

@@ -19,7 +19,6 @@
         <span id="menu-open" class="material-symbols-outlined" onclick="toggleMenu()">
             menu
         </span>
-        <!-- ----- LOGO E NOME DA EMPRESA ----- -->
         <a class="logo" href="index.html">
             Logo da Empresa
         </a>
@@ -27,7 +26,6 @@
         <div id="menu">
             <div class="header">
                 <span id="menu-close" class="material-symbols-outlined" onclick="toggleMenu()">close</span>
-                <!-- ----- LOGO E NOME DA EMPRESA ----- -->
                 <a class="menu-logo" href="index.html">
                     Logo da Empresa
                 </a>
@@ -52,40 +50,70 @@
         </section>
         <section class="proximos_eventos">
             <h2>Próximas Expedições</h2>
-            <p>Venha se aventurar</p>
-            <div class="cartao"> <!-- CARTÃO 1 -->
-                <div>FOTO</div>
-                <div>
-                    <time datetime="2027-12-25">25/12/2027</time>
-                    <h3>Expedição</h3>
-                    <span class="local">Praia dos Campos</span>
-                    <span class="dificuldade">Extremo</span>
-                    <a href="#">Ver detalhes</a>
-                </div>
+            <p>Escolha a sua e embarque conosco nessa aventura.</p>
+
+            <div class="carrosel">
+                <a class="cartao" href="pages/exp1.html">
+                    <div class="cartao"> <!-- CARTÃO 1 -->
+                        <img src="images/hero-ver1.JPG" alt="expedicao1">
+                        <span class="dificuldade moderado">
+                            Moderada
+                        </span>
+                        <div class="info">
+                            <time datetime="2027-12-25">
+                                25 de dezembro
+                            </time>
+                            <h3>
+                                Carrancas</h3>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Culpa sed velit optio debitis ab minus, iusto quo
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                <a class="cartao" href="pages/exp1.html">
+                    <div class="cartao"> <!-- CARTÃO 2 -->
+                        <img src="images/hero-ver.JPG" alt="expedicao1">
+                        <span class="dificuldade facil">
+                            Fácil
+                        </span>
+                        <div class="info">
+                            <time datetime="2027-12-25">
+                                25 de dezembro
+                            </time>
+                            <h3>
+                                Nome da Expedição</h3>
+                            <p>
+                                Opa, essa é uma descrição bacanuda feita só pra testar a formatação do texto mesmo, nada de mais.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                <a class="cartao" href="pages/exp1.html">
+                    <div class="cartao"> <!-- CARTÃO 3 -->
+                        <img src="images/perfil-dono.JPG" alt="expedicao1">
+                        <span class="dificuldade extremo">
+                            Extremo
+                        </span>
+                        <div class="info">
+                            <time datetime="2027-12-25">
+                                25 de dezembro
+                            </time>
+                            <h3>
+                                Nome da Expedição</h3>
+                            <p>
+                                Opa, essa é uma descrição bacanuda feita só pra testar a formatação do texto mesmo, nada de mais.
+                            </p>
+                        </div>
+                    </div>
+                </a>
             </div>
-            <div class="cartao"> <!-- CARTÃO 2 -->
-                <div>FOTO</div>
-                <div>
-                    <time datetime="2027-12-25">25/12/2027</time>
-                    <h3>Expedição</h3>
-                    <span class="local">Praia dos Campos</span>
-                    <span class="dificuldade">Extremo</span>
-                    <a href="#">Ver detalhes</a>
-                </div>
-            </div>
-            <div class="cartao"> <!-- CARTÃO 3 -->
-                <div>FOTO</div>
-                <div>
-                    <time datetime="2027-12-25">25/12/2027</time>
-                    <h3>Expedição</h3>
-                    <span class="local">Praia dos Campos</span>
-                    <span class="dificuldade">Extremo</span>
-                    <a href="#">Ver detalhes</a>
-                </div>
-            </div>
-            <a href="#">Ver todas as expedições</a>
+            
+            <a class="botao" href="pages/calendario.html">Ver todas as expedições<span class="material-symbols-outlined">arrow_right</span></a>
         </section>
-        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptate quidem fuga incidunt fugit velit libero saepe quod sunt nisi reprehenderit a odit porro sit voluptatem, recusandae aliquam tempora tenetur in. Lorem ipsum dolor sit amet consectetur adipisicing elit. Et ullam est quidem sequi nobis consequuntur doloremque mollitia quisquam accusantium adipisci cum, possimus necessitatibus ipsa molestiae laborum neque animi! Non, et. Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore necessitatibus aspernatur consequatur consectetur quo officiis, eos eaque voluptas incidunt officia corrupti totam nisi ea voluptatibus suscipit. Doloremque pariatur delectus necessitatibus.</p>
+        <section class="filosofia">
+            <p>Nossa filosofia: aqui vai ser onde meu pai falará/explicará como um passeio feito com ele funciona, pra quem é, qual é a vibe, etc.</p>
+        </section>
     </main>
     <footer>
         <p>Nome da Empresa / logo</p>
@@ -98,5 +126,6 @@
         <p>© 2027 Nome da Empresa dos Passeios</p>
         <p>Site desenvolvido por</p>
     </footer>
+    <a class="whatsapp"><img src="images/icons/whatsapp.svg" alt="Whatsapp"></a>
 </body>
 </html>
