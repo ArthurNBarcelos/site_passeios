@@ -179,7 +179,7 @@ section.hero {
         h1 {
             color: var(--cor-fundo-claro);
             
-            font: normal 400 3em/1.18em "Bowlby One SC", sans-serif;
+            font: normal 400 2.5em/1.18em "Bowlby One SC", sans-serif;
             max-width: 10ch;
             text-transform: uppercase;
             
