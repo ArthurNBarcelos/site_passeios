@@ -16,7 +16,9 @@
   --cor-fundo-claro: #F6F5F0;
   --cor-fundo-secao: #EBE9DF;
     --cor-sombra-secao: #a3a092a8;
+  --cor-fundo-caqui: #e2e0d8;
   --cor-verde-oliva: #3B4B2E;
+    --cor-sombra-verde-oliva: #2A3322a8;
   --cor-verde-escuro: #2A3322;
   --cor-branco: #FFFFFF;
 
@@ -62,7 +64,7 @@ header {
     background-color: var(--cor-fundo-claro);
     height: 64px;
     padding-inline: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.250);
 }
 
 span#menu-open {
@@ -125,16 +127,46 @@ div#menu {
 
 /* ----- MAIN ----- */
 main {
-    
+    h2 {
+        font: 1.8em/1.18em "Bowlby One SC", sans-serif;
+        text-transform: uppercase;
+        text-align: center;
+        font-weight: lighter;
+    }
+    img.perfil {
+        width: 52px;
+        height: 52px;
+        border-radius: 100%;
+        border: 2px solid var(--cor-sombra-secao);
+        background-color: var(--cor-sombra-secao);
+    }
+    hr {
+        margin: 15px 10%;
+    }
+    div.carrosel {
+        display: flex;
+        width: 100%;
+        overflow-x: auto;
+        
+        padding-inline: 20px;
+        padding-block: 15px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        &::-webkit-scrollbar { display: none }
+    }
 }
 
 section.hero {
-    min-height: 85vh;
-    background: url(images/hero-ver.JPG) no-repeat right top / contain var(--cor-verde-oliva);
-    position: relative;
+    background: url(images/hero.JPG) no-repeat right top / contain var(--cor-verde-oliva);
+
+    min-height: 80vh;
+    
     display: flex;
     flex-flow: column nowrap;
     justify-content: flex-end;
+
+    position: relative;
+
     div.texto {
         z-index: 1;
         padding: 20px;
@@ -146,22 +178,22 @@ section.hero {
         animation-fill-mode: both;
         h1 {
             color: var(--cor-fundo-claro);
-            font-family: "Bowlby One SC", sans-serif;
-            font-weight: 400;
-            font-style: normal;
-            font-size: 3em;
-            line-height: 1.18em;
+            
+            font: normal 400 3em/1.18em "Bowlby One SC", sans-serif;
             max-width: 10ch;
             text-transform: uppercase;
+            
+            text-shadow: 0px 0px 10px rgba(0, 0, 0, 0.250);
             u {
                 text-decoration-color: var(--cor-destaque);
             }
         }
         p {
             color: var(--cor-texto-claro);
-            font-family: "Montserrat", sans-serif;
-            font-size: 1.2em;
+            
+            font: 1.2em/1.18em "Montserrat", sans-serif;
             max-width: 35ch;
+            
             padding-top: 8px;
             padding-bottom: 18px;
         }
@@ -212,63 +244,19 @@ section.proximos_eventos {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-evenly;
     padding: 55px 0 55px;
+    min-height: 80vh;
     
     h2 {
-        font: 1.8em/1.18em "Bowlby One SC", sans-serif;
         color: var(--cor-texto-escuro);
-        text-transform: uppercase;
-        text-align: center;
     }
     > p {
         font: 1em/1.18em "Montserrat", sans-serif;
         color: var(--cor-texto-suave);
         text-align: center;
-        padding: 10px;
     }
-    a.botao {
-        color: var(--cor-verde-oliva);
-        background-color: transparent;
-        
-        font-family: "Montserrat", sans-serif;
-        font-weight: 800;
-
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 40px;
-        padding: 10px 22px;
-        margin-top: 10px;
-        border-radius: 25px;
-        box-shadow: 0px 0px 10px 1px var(--cor-sombra-secao);
-
-        text-decoration: none;
-        text-align: center;
-        text-transform: uppercase;
-        border: 2px solid var(--cor-verde-oliva);
-        
-        transition: transform 0.1s;
-        &:active {
-            box-sizing: border-box;
-            border: 2px solid var(--cor-branco);
-            transform: scale(1.1);
-        }
-    }
-}
-
-div.carrosel {
-    display: flex;
-    width: 100%;
-    overflow-x: auto;
-    
-    padding-inline: 20px;
-    padding-block: 15px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    &::-webkit-scrollbar { display: none }
-}
-
-a.cartao {
+    a.cartao {
     scroll-snap-align: center;
     text-decoration: none;
     color: var(--cor-branco);
@@ -356,85 +344,111 @@ a.cartao {
             }
         }
     }
+    a.botao {
+        color: var(--cor-verde-oliva);
+        background-color: transparent;
+        
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        margin-top: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 10px 22px;
+        border-radius: 25px;
+        box-shadow: 0px 0px 10px 1px var(--cor-sombra-secao);
 
-/*a.cartao {
-    text-decoration: none;
+        text-decoration: none;
+        text-align: center;
+        text-transform: uppercase;
+        border: 2px solid var(--cor-verde-oliva);
+        
+        transition: transform 0.1s;
+        &:active {
+            box-sizing: border-box;
+            border: 2px solid var(--cor-branco);
+            transform: scale(1.1);
+        }
+    }
+}
+
+section.para-quem {
+    background: url(images/para-quem.JPG) no-repeat right top / cover var(--cor-fundo-caqui);
     color: var(--cor-texto-escuro);
-    div.cartao {
+    
+    min-height: 80vh;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    
+    box-shadow: 0px 0px 15px 0px var(--cor-sombra-secao);
+
+    h2 {
+        max-width: 16ch;
+        color: var(--cor-texto-escuro);
+        font-style: italic;
+        margin-top: 70px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 1000;
+    }
+    div.comentario {
+        background-color: var(--cor-branco);
+
+        padding: 15px;
+        border-radius: 5px;
         box-shadow: 0px 0px 8px 0px var(--cor-sombra-secao);
-        width: 380px;
-        height: 550px;
-        border-radius: 20px;
+        
+        p {
+            color: var(--cor-texto-suave);
 
-        animation-name: zoom;
-        animation-timeline: view();
-        animation-range: entry 20% exit 90%;
-        animation-fill-mode: both;
-        div.cartao_cima {
-            background-color: var(--cor-branco);
-            height: 55px;
+            font-size: 1em;
+            font-style: italic;
+
+            text-align: justify;
+            text-indent: 2em;
+        }
+        div.perfil-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+        }
+        div.perfil-info {
             display: flex;
             flex-direction: column;
-            padding: 12px;
-            border-radius: 20px 20px 0 0;
-
-            font: 1em/1.18em "Montserrat", sans-serif;
-            time {
-                font-weight: bold;
-            }
-            span.dias_restantes {
-            
-            }
-            span.dificuldade {
-                font-size: 0.9em;
-                font-weight: bold;
-                &::before {
-                    font-weight: normal;
-                    color: var(--cor-texto-suave);
-                    content: "Dificuldade: ";
-                } 
-            }
-            span.facil {
-                color: green;
-            }
-            span.moderado {
-                color: orange;
-            }
-            span.extremo {
-                color: darkred;
-            }
-        }
-        div.cartao_img > img {
-            display: block;
-            height: 400px;
-            width: 100%;
-            object-fit: cover;
-            object-position: center center;
-        }
-        div.cartao_baixo {
-            background-color: var(--cor-branco);
-            height: 95px;
-            display: flex;
-            flex-direction: column;
-            padding: 10px;
-            border-radius: 0 0 20px 20px;
-
-            font: 1em/1.18em "Montserrat", sans-serif;
-            h3 {
+            span.perfil-nome {
                 color: var(--cor-texto-escuro);
-                font: 1.3em/1.18em "Bowlby One SC", sans-serif;
-                
+                font-weight: bolder;
+                font-size: 0.9em;
             }
-            p {
+            span.perfil-cargo {
                 color: var(--cor-texto-suave);
-                font: 0.9em/1.1em "Montserrat", sans-serif;
-                text-align: left;
-                padding: 0px 10px;
+                font-size: 0.7em;
             }
         }
     }
-}*/
+}
 
+section.opinioes {
+    background-color: var(--cor-verde-oliva);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 55px 0 55px;
+    min-height: 80vh;
+
+    h2 {
+        max-width: 16ch;
+        color: var(--cor-texto-claro);
+        font-family: "Bowlby One SC", sans-serif;
+    }
+}
 
 /* ----- FOOTER ----- */
 footer {
