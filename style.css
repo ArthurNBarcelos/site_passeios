@@ -247,11 +247,13 @@ section.proximos_eventos {
     
     h2 {
         color: var(--cor-texto-escuro);
+        padding: 0 10px;
     }
-    > p {
+    & > p {
         font: 1em/1.18em "Montserrat", sans-serif;
         color: var(--cor-texto-suave);
         text-align: center;
+        padding: 5px 20px;
     }
     a.cartao {
     scroll-snap-align: center;
@@ -464,7 +466,7 @@ section.opinioes {
         flex-direction: column;
         justify-content: space-between;
         
-        box-shadow: 0px 0px 8px 0px var(--cor-sombra-secao);
+        box-shadow: 0px 0px 8px 0px var(--cor-sombra-verde-oliva);
 
         flex-shrink: 0;
         scroll-snap-align: center;
@@ -478,6 +480,7 @@ section.opinioes {
             height: 50%;
             object-fit: cover;
             object-position: center center;
+            border-radius: 5px;
         }
         span.estrela {
             color: var(--cor-destaque);
@@ -512,6 +515,24 @@ section.opinioes {
                 font-size: 0.9em;
             }
         }
+    }
+}
+
+section.como-funciona {
+    background-color: var(--cor-fundo-secao);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 55px 0 55px;
+    min-height: 80vh;
+    h2 {
+        max-width: 16ch;
+        color: var(--cor-texto-escuro);
+        font-family: "Bowlby One SC", sans-serif;
+    }
+    p {
+        
     }
 }
 
