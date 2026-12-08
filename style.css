@@ -485,8 +485,7 @@ section.opinioes {
         span.estrela {
             color: var(--cor-destaque);
             font-variation-settings: 'FILL' 1;
-            font-size: 1.35em;
-            padding: 5px 0;
+            font-size: 1.4em;
         }
         p {
             color: var(--cor-texto-suave);
@@ -497,7 +496,7 @@ section.opinioes {
             text-align: justify;
             text-indent: 2em;
 
-            padding: 5px 5px;
+            padding: 0 5px;
             padding-bottom: 10px;
         }
         hr {
