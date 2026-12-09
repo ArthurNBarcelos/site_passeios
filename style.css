@@ -498,7 +498,7 @@ section.opinioes {
             text-indent: 2em;
 
             padding: 0 15px;
-            flex: 1;
+            flex: 1 0 auto;
         }
         hr {
             margin: 5px 10%;
