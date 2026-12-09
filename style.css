@@ -491,7 +491,7 @@ section.opinioes {
         p {
             color: var(--cor-texto-suave);
 
-            font-size: 0.85em;
+            font-size: 1em;
             font-style: italic;
 
             text-align: justify;
