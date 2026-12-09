@@ -457,14 +457,12 @@ section.opinioes {
     div.opiniao {
         background-color: var(--cor-branco);
         width: clamp(260px, 80vw, 350px);
-        aspect-ratio: 7 / 9;
 
-        padding: 15px;
         border-radius: 5px;
 
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        align-self: flex-start;
         
         box-shadow: 0px 0px 8px 0px var(--cor-sombra-verde-oliva);
 
@@ -476,28 +474,31 @@ section.opinioes {
         animation-range: entry 0% exit 100%;
         animation-fill-mode: both;
         img.opiniao-imagem {
-            width: 100%;
-            height: 50%;
+            width: calc(100% -30px);
+            height: 150px;
+            flex-shrink: 0;
+            margin: 15px 15px 0 15px;
             object-fit: cover;
             object-position: center center;
             border-radius: 5px;
+            
         }
         span.estrela {
             color: var(--cor-destaque);
-            font-variation-settings: 'FILL' 1;
             font-size: 1.4em;
+            padding-inline: 15px;
         }
         p {
             color: var(--cor-texto-suave);
 
-            font-size: 1em;
+            font-size: 0.85em;
             font-style: italic;
 
             text-align: justify;
             text-indent: 2em;
 
-            padding: 0 5px;
-            padding-bottom: 10px;
+            padding: 0 15px;
+            flex: 1;
         }
         hr {
             margin: 5px 10%;
@@ -508,6 +509,7 @@ section.opinioes {
             align-items: center;
             justify-content: flex-start;
             gap: 10px;
+            padding: 15px;
             span.perfil-nome {
                 color: var(--cor-texto-escuro);
                 font-weight: bolder;
