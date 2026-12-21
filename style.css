@@ -529,9 +529,8 @@ section.como-funciona {
     padding: 55px 0 55px;
     min-height: 80vh;
     h2 {
-        max-width: 16ch;
-        color: var(--cor-texto-escuro);
         font-family: "Bowlby One SC", sans-serif;
+        color: var(--cor-texto-escuro);
     }
     h3 {
         color: var(--cor-texto-escuro);
@@ -543,6 +542,12 @@ section.como-funciona {
         padding: 0px 50px;
         text-align: center;
     }
+    a {
+        color: var(--cor-destaque);
+        &:active {
+            color: var(--cor-branco);
+        }
+    }
     ol {
         list-style: none;
         width: 100%;
@@ -553,6 +558,7 @@ section.como-funciona {
             p {
                 text-align: left;
                 padding: 0px;
+                font-weight: 500;
             }
             &:not(:last-child) {
                 padding-bottom: 40px;
@@ -587,6 +593,21 @@ section.como-funciona {
             font: 1.2em "Bowlby One SC", sans-serif;
         }
         }
+    }
+}
+
+section.nossa-historia {
+    background-color: var(--cor-verde-oliva);
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 55px 0 55px;
+    h2 {
+        max-width: 16ch;
+        color: var(--cor-texto-claro);
+        font-family: "Bowlby One SC", sans-serif;
     }
 }
 
